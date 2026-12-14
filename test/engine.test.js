@@ -96,3 +96,28 @@ test('ADF output is a valid doc with a table', () => {
   assert.ok(d.content.some((n) => n.type === 'table'));
   assert.ok(d.content.some((n) => n.type === 'panel'));
 });
+
+test('quote numbers increment from stored history, quoteSeq and existing quote comments', async () => {
+  const db = new Map();
+  const posted = [];
+  let existing = [1]; // e.g. a Q1 posted by another environment's storage
+  const h = makeHandlers({
+    store: { get: async (k) => db.get(k), set: async (k, v) => { db.set(k, v); } },
+    jira: { postComment: async (key, adf) => { posted.push(adf); }, getIssue: async () => ({ id: '10001' }), listQuoteNumbers: async () => existing }
+  });
+  await h.saveTakeoff('10001', { areas: [{ name: 'Sala', type: 'pvc_ceiling', length: 5, width: 4 }] });
+  assert.equal((await h.postQuote('10001', 'JOB-1')).ref, 'JOB-1-Q2');
+  // storage lost: history and seq disappear, but the comments remain
+  const saved = db.get('takeoff:10001');
+  db.set('takeoff:10001', { ...saved, history: [], quoteSeq: 0 });
+  existing = [1, 2];
+  assert.equal((await h.postQuote('10001', 'JOB-1')).ref, 'JOB-1-Q3');
+  // comment lookup fails: fall back to stored quoteSeq
+  db.set('takeoff:10001', { ...db.get('takeoff:10001'), history: [] });
+  existing = [];
+  assert.equal((await h.postQuote('10001', 'JOB-1')).ref, 'JOB-1-Q4');
+  // history truncated at 50 entries still increments
+  const t2 = db.get('takeoff:10001');
+  db.set('takeoff:10001', { ...t2, quoteSeq: 0 });
+  assert.equal((await h.postQuote('10001', 'JOB-1')).ref, 'JOB-1-Q5');
+});

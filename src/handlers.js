@@ -70,7 +70,22 @@ export function makeHandlers(deps) {
     if (!takeoff.areas.length) return { ok: false, errors: ['Add at least one area first'] };
     const quote = buildQuote(takeoff, settings);
     if (!quote.ok) return quote;
-    const number = (takeoff.history || []).length + 1;
+    // Next number = 1 + the highest Q number found in the stored history AND in existing
+    // SiteQuote quote comments on the work item (comments survive storage resets / other environments).
+    let maxN = Number(takeoff.quoteSeq) || 0;
+    for (const x of takeoff.history || []) {
+      const m = String(x.ref || '').match(/-Q(\d+)$/);
+      if (m) maxN = Math.max(maxN, Number(m[1]));
+    }
+    if (jira.listQuoteNumbers) {
+      try {
+        for (const n of await jira.listQuoteNumbers(issueKey)) maxN = Math.max(maxN, n);
+      } catch (e) {
+        console.error('listQuoteNumbers failed', e && e.message);
+      }
+    }
+    const number = maxN + 1;
+    takeoff.quoteSeq = number;
     const ref = issueKey + '-Q' + number;
     await jira.postComment(issueKey, quoteToAdf(quote, { ref, client: takeoff.client, notes: takeoff.notes }));
     takeoff.history = [...(takeoff.history || []), { ref, total: quote.summary.total, currency: quote.currency, complete: quote.complete, at: new Date().toISOString(), by: accountId || null }].slice(-50);
