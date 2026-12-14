@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SiteQuote preview</title><style>
+body{margin:0;font:14px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;color:#172B4D;background:#fff}
+.top{height:48px;background:#fff;border-bottom:1px solid #DCDFE4;display:flex;align-items:center;padding:0 20px;gap:10px;font-weight:700;color:#0C66E4}
+.badge{margin-left:auto;font-size:11px;font-weight:600;color:#626F86;background:#F1F2F4;border-radius:3px;padding:3px 6px}
+.wrap{display:grid;grid-template-columns:1fr 300px;gap:24px;padding:16px 28px}
+.crumb{color:#626F86;font-size:13px}h1{font-size:22px;margin:6px 0 14px}
+h3{font-size:14px;margin:18px 0 6px}.desc{white-space:pre-line;color:#292A2E}
+.panel{border:1px solid #DCDFE4;border-radius:6px;margin-top:16px}.panel .ph{padding:8px 12px;font-weight:600;border-bottom:1px solid #DCDFE4;display:flex;gap:8px;align-items:center}
+iframe{width:100%;height:560px;border:0;display:block}
+.side div{display:flex;justify-content:space-between;border-bottom:1px solid #F1F2F4;padding:7px 0;font-size:13px}.side span{color:#626F86}
+.comment{border-left:3px solid #0C66E4;padding:6px 12px;margin:10px 0;background:#F7F8F9;border-radius:4px}
+.comment table{border-collapse:collapse;width:100%;font-size:12px}.comment td,.comment th{border:1px solid #DCDFE4;padding:3px 6px;text-align:left}
+.comment .warn{background:#FFF7D6;padding:6px;border-radius:3px}
+#caption{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(23,43,77,.92);color:#fff;padding:10px 18px;border-radius:8px;font-size:17px;font-weight:600;max-width:80%;text-align:center;display:none}
+</style></head><body>
+<div class="top">◆ Jira <span style="color:#626F86;font-weight:500">/ Ana Pérez apartment remodel</span><span class="badge">Local preview harness · real app code, mocked Jira &amp; Forge bridge</span></div>
+<div class="wrap"><div>
+<div class="crumb">Projects / Jobs / JOB-14</div>
+<h1>Ceilings and paint – Ana Pérez apartment</h1>
+<h3>Description</h3>
+<div class="desc">Client wants new ceilings and paint before moving in.
+• Living room 5.2 x 4.1 m – PVC ceiling (white)
+• Master bedroom 3.6 x 3.4 m – gypsum ceiling
+• Hallway walls 6 x 1.2 m, height 2.6 m, 1 door (2 m²) – paint
+• Garage office 6 x 5 m – suspended 2x2 ceiling</div>
+<div class="panel"><div class="ph"><img src="site/icon.svg" width="18"> SiteQuote — takeoff &amp; quote</div><iframe id="app" src="site/index.html"></iframe></div>
+<h3>Activity</h3><div id="comments"><p style="color:#626F86">No comments yet.</p></div>
+</div><div class="side"><h3>Details</h3><div><span>Status</span><b>TO QUOTE</b></div><div><span>Assignee</span>Field estimator</div><div><span>Client</span>Ana Pérez</div><div><span>Type</span>Job</div></div></div>
+<div id="caption"></div>
+<script>
+function adfToHtml(n){if(!n)return'';if(Array.isArray(n))return n.map(adfToHtml).join('');
+switch(n.type){case'doc':return adfToHtml(n.content);case'heading':return'<h4>'+adfToHtml(n.content)+'</h4>';case'paragraph':return'<p>'+adfToHtml(n.content)+'</p>';
+case'text':{let t=n.text.replace(/&/g,'&amp;').replace(/</g,'&lt;');(n.marks||[]).forEach(m=>{if(m.type==='strong')t='<b>'+t+'</b>';if(m.type==='em')t='<i>'+t+'</i>'});return t}
+case'table':return'<table>'+adfToHtml(n.content)+'</table>';case'tableRow':return'<tr>'+adfToHtml(n.content)+'</tr>';case'tableHeader':return'<th>'+adfToHtml(n.content)+'</th>';case'tableCell':return'<td>'+adfToHtml(n.content)+'</td>';
+case'panel':return'<div class="warn">'+adfToHtml(n.content)+'</div>';default:return''}}
+let first=true;window.addEventListener('message',e=>{if(e.data&&e.data.type==='comment'){const c=document.getElementById('comments');if(first){c.innerHTML='';first=false}
+c.insertAdjacentHTML('beforeend','<div class="comment"><b>Field estimator</b> <span style="color:#626F86">just now</span>'+adfToHtml(e.data.adf)+'</div>')}});
+window.setCaption=t=>{const c=document.getElementById('caption');c.textContent=t||'';c.style.display=t?'block':'none'};
+</script></body></html>
