@@ -53,6 +53,14 @@ export const DEFAULT_SETTINGS = {
   labor: {}     // jobType -> labor price per m2 (set by the team)
 };
 
+
+// Optional starter values so a new team can try the app immediately. These are EXAMPLE prices (DOP, Dominican Republic
+// 2026, approximate) that the user loads explicitly with a button and must replace with their own supplier prices.
+export const SAMPLE_PRICES = {
+  prices: { pvc_panel: 450, pvc_molding: 250, furring_3m: 180, screw_panel: 2, anchor: 10, gypsum_board: 550, carrier_3m: 260, hanger_wire: 25, wall_angle_3m: 120, drywall_screw: 1.5, joint_compound: 60, joint_tape: 5, acoustic_tile: 120, main_tee: 350, cross_tee_4: 110, cross_tee_2: 60, paint_gal: 1200, primer_gal: 900 },
+  labor: { pvc_ceiling: 250, drywall_ceiling: 350, acoustic_ceiling: 200, paint_walls: 80, paint_ceiling: 100 }
+};
+
 const ceil = Math.ceil;
 const r2 = (n) => Math.round(n * 100) / 100;
 

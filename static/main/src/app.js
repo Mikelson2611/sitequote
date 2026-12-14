@@ -1,5 +1,5 @@
 import { invoke, view } from '@forge/bridge';
-import { JOB_TYPES, MATERIALS, DEFAULT_SETTINGS, buildQuote, parseAreas, quoteToText, mergeSettings } from '../../../src/engine.js';
+import { JOB_TYPES, MATERIALS, SAMPLE_PRICES, DEFAULT_SETTINGS, buildQuote, parseAreas, quoteToText, mergeSettings } from '../../../src/engine.js';
 
 const $ = (sel, el) => (el || document).querySelector(sel);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -60,7 +60,7 @@ function pricesHtml() {
     Object.entries(MATERIALS).map(([k, m]) => '<tr><td>' + esc(m.name) + '</td><td>' + m.unit + '</td><td class="r">' + num('prices.' + k, s.prices[k]) + '</td></tr>').join('') + '</tbody></table>';
   h += '<h4>Labor (per m²)</h4><table class="grid"><tbody>' + Object.entries(JOB_TYPES).map(([k, v]) => '<tr><td>' + esc(v) + '</td><td class="r">' + num('labor.' + k, s.labor[k]) + '</td></tr>').join('') + '</tbody></table>';
   h += '<details><summary>Calculation rules (advanced)</summary><table class="grid"><tbody>' + Object.entries(s.rules).map(([k, v]) => '<tr><td>' + esc(k) + '</td><td class="r">' + num('rules.' + k, v, '0.001') + '</td></tr>').join('') + '</tbody></table></details>';
-  h += '<div class="actions"><button class="primary" data-act="saveSettings">Save price list</button></div>';
+  h += '<div class="actions"><button data-act="samplePrices" title="Fills empty prices with example DOP values so you can try the app. Replace them with your own.">Load example prices (DOP)</button><span class="grow"></span><button class="primary" data-act="saveSettings">Save price list</button></div>';
   return h;
 }
 
@@ -145,6 +145,10 @@ document.addEventListener('click', async (e) => {
   } else if (act === 'copy') {
     const txt = quoteToText(liveQuote());
     try { await navigator.clipboard.writeText(txt); toast('Copied'); } catch (_) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied'); }
+  } else if (act === 'samplePrices') {
+    for (const [k, v] of Object.entries(SAMPLE_PRICES.prices)) if (state.settings.prices[k] == null) state.settings.prices[k] = v;
+    for (const [k, v] of Object.entries(SAMPLE_PRICES.labor)) if (state.settings.labor[k] == null) state.settings.labor[k] = v;
+    render(); toast('Example prices loaded. Replace them with your supplier prices, then Save.');
   } else if (act === 'saveSettings') {
     try { state.settings = mergeSettings(await call('saveSettings', { settings: state.settings })); toast('Price list saved for the whole site'); } catch (_) {}
   }
