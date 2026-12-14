@@ -1,0 +1,8 @@
+A real job in Jira: measurements typed by the crew on site
+SiteQuote price list: your team's own prices, shared across every job
+Quick-add takeoff: type rooms in plain words, get exactly 3 areas (DOP 56,630)
+Quote tab: materials, labor, overhead and tax rolled into one total
+Per-room breakdown with waste and rounding to commercial units
+One click posts the quote: "Quote JOB-2-Q1 posted as a comment on this work item"
+The posted quote lands in the work item's comments as a clean table
+Admin page: edit the SiteQuote price list in Jira settings

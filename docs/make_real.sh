@@ -22,7 +22,7 @@ for img in "${IMGS[@]}"; do
   ffmpeg -y -loglevel error -loop 1 -i "$img" -frames:v "$frames" -filter_complex "
     color=c=0x0f1115:s=1280x720:r=$FPS[bg];
     [0:v]scale=1240:640:force_original_aspect_ratio=decrease,setsar=1,format=rgba,
-      zoompan=z='min(1.0+0.0008*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1240x640:fps=$FPS[fg];
+      scale=w='1240*(1+0.03*min(t/$SEC,1))':h='640*(1+0.03*min(t/$SEC,1))':eval=frame,crop=1240:640,setsar=1[fg];
     [bg][fg]overlay=(W-w)/2:16:shortest=1,
     drawbox=x=0:y=ih-56:w=iw:h=56:color=black@0.78:t=fill,
     drawtext=fontfile=$FONT:textfile=$WORK/cap$i.txt:fontcolor=white:fontsize=26:x=(w-text_w)/2:y=h-42,
