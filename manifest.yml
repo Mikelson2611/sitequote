@@ -16,11 +16,14 @@ modules:
   rovo:agent:
     - key: sitequote-estimator
       name: SiteQuote Estimator
-      description: Turns room measurements into material takeoffs and priced quotes for ceiling (PVC, gypsum, suspended), drywall and painting jobs, and saves them on Jira work items.
+      description: Turns room measurements into material takeoffs and priced quotes
+        for ceiling (PVC, gypsum, suspended), drywall and painting jobs, and
+        saves them on Jira work items.
       prompt: resource:agent;prompt.txt
       conversationStarters:
         - Estimate a PVC ceiling for a 5 x 4 m living room
-        - Save a takeoff on this work item from the measurements in its description
+        - Save a takeoff on this work item from the measurements in its
+          description
         - What is the current quote for this work item?
       actions:
         - estimate-materials
@@ -39,7 +42,11 @@ modules:
           title: Areas
           type: string
           required: true
-          description: 'Semicolon-separated areas, each as "<name> <length> x <width> <job type> [h <height m>] [minus <openings m2>]". Job types: pvc_ceiling, drywall_ceiling, acoustic_ceiling, paint_walls, paint_ceiling. Meters. Example: "Living 5 x 4 pvc_ceiling; Bedroom walls 3.5 x 3 paint_walls h 2.6 minus 3"'
+          description: 'Semicolon-separated areas, each as "<name> <length> x <width> <job
+            type> [h <height m>] [minus <openings m2>]". Job types: pvc_ceiling,
+            drywall_ceiling, acoustic_ceiling, paint_walls, paint_ceiling.
+            Meters. Example: "Living 5 x 4 pvc_ceiling; Bedroom walls 3.5 x 3
+            paint_walls h 2.6 minus 3"'
     - key: save-takeoff
       name: Save takeoff on work item
       function: saveTakeoffAction
@@ -56,7 +63,8 @@ modules:
           title: Work item key
           type: string
           required: false
-          description: Jira work item key, e.g. JOB-12. Omit when the user is viewing the work item.
+          description: Jira work item key, e.g. JOB-12. Omit when the user is viewing the
+            work item.
         client:
           title: Client name
           type: string
@@ -66,7 +74,8 @@ modules:
       name: Get quote of work item
       function: getQuoteAction
       actionVerb: GET
-      description: Returns the saved takeoff, current priced quote and quotes already sent for a Jira work item.
+      description: Returns the saved takeoff, current priced quote and quotes already
+        sent for a Jira work item.
       inputs:
         issueKey:
           title: Work item key
@@ -95,4 +104,4 @@ permissions:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/060a820a-2edb-4a05-ad0b-39c8e08a8460
