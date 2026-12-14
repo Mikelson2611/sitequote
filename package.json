@@ -1,0 +1,21 @@
+{
+  "name": "sitequote",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node static/main/build.mjs",
+    "preview": "node static/main/build.mjs --preview"
+  },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/resolver": "^1.6.0",
+    "@forge/kvs": "^1.0.0"
+  },
+  "devDependencies": {
+    "@forge/bridge": "^5.0.0",
+    "esbuild": "^0.25.0"
+  }
+}
