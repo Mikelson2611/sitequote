@@ -82,6 +82,11 @@ modules:
           type: string
           required: false
           description: Jira work item key. Omit when the user is viewing the work item.
+  webtrigger:
+    - key: estimate-hook
+      function: webhook
+      response:
+        type: dynamic
   function:
     - key: resolver
       handler: index.handler
@@ -91,6 +96,8 @@ modules:
       handler: index.saveTakeoffAction
     - key: getQuoteAction
       handler: index.getQuoteAction
+    - key: webhook
+      handler: index.webhook
 resources:
   - key: main
     path: static/main/dist
